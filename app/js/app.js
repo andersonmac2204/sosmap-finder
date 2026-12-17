@@ -18,7 +18,8 @@
 
   // ---------- Mapa ----------
   // preferCanvas: desenha linhas/polígonos num canvas só (bem mais leve em celular simples)
-  const map = L.map('map', { zoomControl: false, preferCanvas: true, tap: false }).setView([-3.7319, -38.5267], 12);
+  // tolerance: área de toque maior para o dedo
+  const map = L.map('map', { zoomControl: false, preferCanvas: true, renderer: L.canvas({ tolerance: 10 }), tap: false }).setView([-3.7319, -38.5267], 12);
   const ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap', crossOrigin: '', // CORS: permite guardar no cache sem inflar o espaço
   }).addTo(map);
