@@ -4,7 +4,7 @@
  * busca sempre a versão nova quando há internet (network-first).
  * Fase 2 (offline): adicionar cache de tiles do mapa da região de trabalho.
  */
-const VERSION = 'sosmap-v7';
+const VERSION = 'sosmap-v8';
 const MAPA_CACHE = 'sosmap-mapa-v1'; // mapa offline do CE (partes do PMTiles), baixado pela tela "Uso offline"
 const CAR_CACHE = 'sosmap-car-v1'; // blocos do CAR: cache sob demanda, sobrevive a novas versões do app
 const ENEL_CACHE = 'sosmap-enel-v1'; // blocos da rede ENEL, idem

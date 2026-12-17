@@ -13,11 +13,13 @@
     scanning: null,     // AbortController da varredura em andamento
     scan: null,         // última varredura { lat, lon, radiusKm, at, entries: Map(id -> entry) }
     tab: null,          // aba ativa (id do módulo)
+    facet: {},          // filtro (chip) escolhido por módulo, ex.: { 'enel-equip': 'CD' }
   };
 
   // ---------- Mapa ----------
   // preferCanvas: desenha linhas/polígonos num canvas só (bem mais leve em celular simples)
-  const map = L.map('map', { zoomControl: false, preferCanvas: true, tap: false }).setView([-3.7319, -38.5267], 12);
+  // tolerance: área de toque maior para o dedo
+  const map = L.map('map', { zoomControl: false, preferCanvas: true, renderer: L.canvas({ tolerance: 10 }), tap: false }).setView([-3.7319, -38.5267], 12);
   const ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap', crossOrigin: '', // CORS: permite guardar no cache sem inflar o espaço
   });
@@ -148,6 +150,7 @@
     btn.textContent = 'Varrendo…';
     closePopup();
     resultLayer.clearLayers();
+    state.facet = {};
     state.scan = { lat: p.lat, lon: p.lon, radiusKm: state.radiusKm, at: new Date(), entries: new Map(), order: mods.map((m) => m.id) };
     if (!state.tab || !mods.some((m) => m.id === state.tab)) state.tab = mods[0].id;
     renderAll();
@@ -156,6 +159,8 @@
     try {
       await SoSMap.scanAll({ lat: p.lat, lon: p.lon, radiusKm: state.radiusKm, signal: ctrl.signal }, (entry) => {
         if (ctrl.signal.aborted) return;
+        if (entry.result && entry.result.defaultFacet && !(entry.module.id in state.facet)) state.facet[entry.module.id] = entry.result.defaultFacet;
+        entry.result && entry.result.items.forEach((it, i) => (it._i = i));
         entry.layer = drawEntry(entry);
         state.scan.entries.set(entry.module.id, entry);
         renderAll();
@@ -217,12 +222,21 @@
       <a class="nav" href="${navUrl(it.lat, it.lon)}" target="_blank" rel="noopener">Como chegar ↗</a></div>`;
   }
 
+  /** Itens da aba, respeitando o chip de filtro escolhido. */
+  function visibleItems(entry) {
+    if (!entry || !entry.result) return [];
+    const f = state.facet[entry.module.id];
+    return f ? entry.result.items.filter((it) => it.facet === f) : entry.result.items;
+  }
+
   function drawEntry(entry) {
     const group = L.featureGroup();
     if (entry.error) return group;
     const mod = entry.module;
     // do mais longe para o mais perto: os mais próximos ficam por cima
-    entry.result.items.slice().reverse().forEach((it) => {
+    const vis = visibleItems(entry);
+    const dense = vis.length > 150; // muitos pontos: marcadores menores
+    vis.slice().reverse().forEach((it) => {
       const color = it.level === 'danger' ? '#dc2626' : it.level === 'warning' ? '#d97706' : it.color || mod.color;
       const onTap = (e) => { L.DomEvent.stop(e); showPopup(it); };
       if (it.geometry && it.geometry.type !== 'Point') {
@@ -233,10 +247,18 @@
           interactive: !area,
         }).on('click', onTap).addTo(group);
       }
-      L.circleMarker([it.lat, it.lon], { radius: 7, color: '#fff', weight: 2, fillColor: color, fillOpacity: 1 })
+      L.circleMarker([it.lat, it.lon], { radius: dense ? (it.size ? 5 : 4) : it.size || 7, color: '#fff', weight: dense ? 1 : 2, fillColor: color, fillOpacity: 1 })
         .on('click', onTap).addTo(group);
     });
-    return group.addTo(resultLayer);
+    if (entry.module.id === state.tab) group.addTo(resultLayer);
+    return group;
+  }
+
+  /** No mapa fica só a camada da aba ativa (evita misturar milhares de pontos de temas diferentes). */
+  function showTabLayer() {
+    resultLayer.clearLayers();
+    const e = state.scan && state.scan.entries.get(state.tab);
+    if (e && e.layer) resultLayer.addLayer(e.layer);
   }
 
   // ---------- Resumo + abas + lista ----------
@@ -271,7 +293,19 @@
         <button id="btn-report" class="act">Relatório PDF</button></div>` : '');
     box.querySelectorAll('.sum-go').forEach((b) => (b.onclick = () => {
       const h = headlineOf(s.entries.get(b.dataset.mod));
-      if (h.item) focusItem(h.item);
+      if (!h.item) return;
+      if (state.tab !== b.dataset.mod) {
+        state.tab = b.dataset.mod;
+        const e = s.entries.get(state.tab);
+        if (e.result && e.result.facets && h.item.facet && state.facet[state.tab] && state.facet[state.tab] !== h.item.facet) {
+          state.facet[state.tab] = null; // garante que o item apareça
+          e.layer = drawEntry(e);
+        }
+        showTabLayer();
+        renderTabs();
+        renderList();
+      }
+      focusItem(h.item);
     }));
     if (done) {
       $('#btn-share').onclick = share;
@@ -293,6 +327,8 @@
     }).join('');
     nav.querySelectorAll('.tab').forEach((b) => (b.onclick = () => {
       state.tab = b.dataset.mod;
+      closePopup();
+      showTabLayer();
       renderTabs();
       renderList();
       $('#results').scrollTop = 0;
@@ -307,15 +343,33 @@
     if (!entry) return (box.innerHTML = '<div class="empty">Buscando…</div>');
     if (entry.error) return (box.innerHTML = `<div class="group-error">${esc(entry.error)}</div>`);
     const r = entry.result;
+    const MAX_ROWS = 200;
+    const vis = visibleItems(entry);
     let html = r.summary ? `<div class="group-summary">${esc(r.summary)}</div>` : '';
-    if (!r.items.length) html += '<div class="empty">Nada encontrado neste raio.</div>';
-    html += r.items.map((it, i) => `<div class="item lvl-${esc(it.level || 'info')}" data-i="${i}">
-        <div class="main"><div class="title">${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ''}${esc(it.title)}</div>
+    if (r.facets && r.facets.length) {
+      const f = state.facet[entry.module.id] || null;
+      const chip = (value, label, count, color) => `<button class="chip${(f || null) === value ? ' on' : ''}" data-f="${esc(value || '')}"${color ? ` style="--c:${esc(color)}"` : ''}>${esc(label)} <span>${count}</span></button>`;
+      html += `<div class="chips">${chip(null, 'Todos', r.facets.reduce((a, x) => a + x.count, 0))}${r.facets.map((x) => chip(x.value, x.label, x.count, x.color)).join('')}</div>`;
+    }
+    if (!vis.length) html += '<div class="empty">Nada encontrado neste raio.</div>';
+    html += vis.slice(0, MAX_ROWS).map((it) => `<div class="item lvl-${esc(it.level || 'info')}" data-i="${it._i}">
+        <div class="main"><div class="title">${it.badge ? `<span class="badge"${it.color ? ` style="background:${esc(it.color)};color:#fff"` : ''}>${esc(it.badge)}</span>` : ''}${esc(it.title)}</div>
         ${it.subtitle ? `<div class="sub">${esc(it.subtitle)}</div>` : ''}</div>
-        <div class="dist">${fmtKm(it.distanceKm)}</div></div>`).join('');
-    html += `<div class="list-foot">${r.items.length} item(ns) · ${entry.ms} ms</div>`;
+        <div class="side"><div class="dist">${fmtKm(it.distanceKm)}</div>${it.nav ? `<a class="row-nav" href="${navUrl(it.lat, it.lon)}" target="_blank" rel="noopener">Rota ↗</a>` : ''}</div></div>`).join('');
+    html += `<div class="list-foot">${vis.length > MAX_ROWS ? `Mostrando ${MAX_ROWS} de ${vis.length} (todos estão no mapa) · ` : `${vis.length} item(ns) · `}${entry.ms} ms</div>`;
     box.innerHTML = html;
-    box.querySelectorAll('.item').forEach((row) => (row.onclick = () => focusItem(r.items[Number(row.dataset.i)])));
+    box.querySelectorAll('.item').forEach((row) => (row.onclick = (e) => {
+      if (e.target.closest('.row-nav')) return; // o link de rota abre o Maps sem mexer no mapa
+      focusItem(r.items[Number(row.dataset.i)]);
+    }));
+    box.querySelectorAll('.chip').forEach((c) => (c.onclick = () => {
+      state.facet[entry.module.id] = c.dataset.f || null;
+      closePopup();
+      entry.layer = drawEntry(entry);
+      showTabLayer();
+      renderList();
+      box.scrollTop = 0;
+    }));
     markSelected(lastPopup.it && map.hasLayer(popup) ? lastPopup.it : null);
   }
 
@@ -323,8 +377,7 @@
     const entry = state.scan && state.scan.entries.get(state.tab);
     document.querySelectorAll('#results .item.sel').forEach((el) => el.classList.remove('sel'));
     if (!it || !entry || !entry.result) return;
-    const i = entry.result.items.indexOf(it);
-    const row = i >= 0 && document.querySelector(`#results .item[data-i="${i}"]`);
+    const row = it._i != null && entry.result.items[it._i] === it && document.querySelector(`#results .item[data-i="${it._i}"]`);
     if (row) row.classList.add('sel');
   }
 

@@ -91,7 +91,8 @@ export function createCircuitIndex(options = {}) {
    * @param {number} lat
    * @param {number} lon
    * @param {number} radiusKm 1, 3, 5 (ou qualquer valor)
-   * @param {{limit?:number, groupBy?:string|null}} o
+   * @param {{limit?:number, groupBy?:string|null, types?:string[]|null, excludeTypes?:string[]|null}} o
+   *   types/excludeTypes filtram pelo campo Tipo (ex.: excludeTypes:['Tramo'] = só equipamentos)
    */
   function scan(lat, lon, radiusKm, o = {}) {
     const t0 = Date.now();
@@ -156,10 +157,15 @@ export function createCircuitIndex(options = {}) {
     }
     hits.sort((a, b) => a.distanceM - b.distanceM);
 
+    const countsByType = {};
+    for (const h of hits) { const t = h.properties.Tipo || h.type; countsByType[t] = (countsByType[t] || 0) + 1; }
     let items = hits;
+    const tipo = (h) => h.properties.Tipo || h.type;
+    if (o.types) items = items.filter((h) => o.types.includes(tipo(h)));
+    if (o.excludeTypes) items = items.filter((h) => !o.excludeTypes.includes(tipo(h)));
     if (groupBy) {
       const seen = new Set();
-      items = hits.filter((h) => {
+      items = items.filter((h) => {
         const g = h.properties[groupBy] ?? h.name;
         if (seen.has(g)) return false;
         seen.add(g); return true;
@@ -170,6 +176,7 @@ export function createCircuitIndex(options = {}) {
       center: { lat, lon },
       radiusKm,
       total: items.length,
+      countsByType, // todos os itens no raio, antes de filtros/agrupamento
       items: items.slice(0, limit),
       ms: Date.now() - t0,
     };
