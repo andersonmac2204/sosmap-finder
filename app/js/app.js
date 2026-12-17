@@ -20,11 +20,22 @@
   const map = L.map('map', { zoomControl: false, preferCanvas: true, tap: false }).setView([-3.7319, -38.5267], 12);
   const ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap', crossOrigin: '', // CORS: permite guardar no cache sem inflar o espaço
-  }).addTo(map);
+  });
   const satelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19, attribution: 'Imagens &copy; Esri', crossOrigin: '',
   });
-  L.control.layers({ Ruas: ruas, 'Satélite': satelite }, null, { position: 'topleft' }).addTo(map);
+  const camadas = L.control.layers({ 'Ruas (online)': ruas, 'Satélite': satelite }, null, { position: 'topleft' }).addTo(map);
+  // Mapa offline do Ceará (se já foi baixado): passa a ser o mapa padrão
+  let mapaOff = null;
+  function ativarMapaOffline() {
+    if (mapaOff) { camadas.removeLayer(mapaOff); if (map.hasLayer(mapaOff)) map.removeLayer(mapaOff); }
+    mapaOff = SoSMap.offline && SoSMap.offline.mapaLayer();
+    if (!mapaOff) { if (!map.hasLayer(satelite)) ruas.addTo(map); return; }
+    camadas.addBaseLayer(mapaOff, 'Ruas (offline)');
+    if (!map.hasLayer(satelite)) { map.removeLayer(ruas); mapaOff.addTo(map); }
+  }
+  map.removeLayer(ruas);
+  ativarMapaOffline();
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
   map.on('dragstart', () => (state.follow = false));
   SoSMap.map = map;
@@ -428,6 +439,94 @@ tr.lvl-danger td{color:#991b1b}.no-print{margin:12px 0}.no-print button{font-siz
       }
       list.appendChild(row);
     });
+  }
+
+  // ---------- Uso offline ----------
+  const offDlg = $('#offline-dialog');
+  const abrir = (d) => (d.showModal ? d.showModal() : d.setAttribute('open', ''));
+  offDlg.querySelector('.sheet-close').onclick = () => (offDlg.close ? offDlg.close() : offDlg.removeAttribute('open'));
+  $('#btn-offline').onclick = () => { renderOffline(); abrir(offDlg); };
+  const emAndamento = {}; // id -> texto de progresso
+  const noApk = /[?&]apk=1/.test(location.search) || document.referrer.startsWith('android-app://');
+  if (noApk) localStorage.setItem('sosmap.apk', '1');
+  const ehApk = localStorage.getItem('sosmap.apk') === '1';
+
+  function rotulo(id) {
+    const st = SoSMap.offline.estado(id);
+    return { ok: 'Baixado ✓', desatualizado: 'Há versão nova', nao: 'Não baixado' }[st] || st;
+  }
+  async function renderOffline() {
+    const off = SoSMap.offline;
+    const list = $('#offline-list');
+    list.innerHTML = '';
+    for (const it of off.itens) {
+      const row = document.createElement('div');
+      row.className = 'base-row';
+      const inf = off.info[it.id];
+      const tam = inf ? ' · ' + off.MB(inf.bytes) : '';
+      const st = off.estado(it.id);
+      const prog = emAndamento[it.id];
+      row.innerHTML = `<div class="name">${esc(it.nome)}<div class="status">${esc(prog || rotulo(it.id) + tam)}</div>
+        ${prog ? '<progress max="100" value="' + (parseInt(prog) || 0) + '"></progress>' : ''}</div>`;
+      if (!prog) {
+        const b = document.createElement('button');
+        b.className = 'act';
+        b.textContent = st === 'ok' ? 'Remover' : st === 'desatualizado' ? 'Atualizar' : 'Baixar';
+        b.onclick = () => (st === 'ok' ? removerItem(it.id) : baixarItem(it.id));
+        row.appendChild(b);
+      }
+      list.appendChild(row);
+    }
+    const c = navigator.connection;
+    $('#off-net').textContent = !navigator.onLine ? 'Sem internet agora.' : c && c.type === 'cellular' ? 'Atenção: você está no 4G. O download completo passa de 500 MB.' : '';
+    $('#off-apk').hidden = ehApk || !/Android/i.test(navigator.userAgent);
+    if (navigator.onLine) {
+      let mudou = false;
+      for (const it of off.itens) if (!off.info[it.id]) { try { await off.carregarInfo(it.id); mudou = true; } catch (e) { /* sem índice publicado ainda */ } }
+      if (mudou) renderOffline();
+    }
+  }
+  async function baixarItem(id) {
+    if (emAndamento[id]) return;
+    emAndamento[id] = '0% · preparando…';
+    renderOffline();
+    try {
+      await SoSMap.offline.baixar(id, (n, t) => {
+        const pct = Math.floor((n / t) * 100);
+        const txt = pct + '% · ' + n + ' de ' + t + ' arquivos';
+        if (txt !== emAndamento[id]) { emAndamento[id] = txt; if (offDlg.open) renderOffline(); }
+      });
+      delete emAndamento[id];
+      if (id === 'mapa') ativarMapaOffline();
+      toast(SoSMap.offline.itens.find((i) => i.id === id).nome + ': pronto para uso offline.');
+    } catch (e) {
+      delete emAndamento[id];
+      toast(e.message || String(e));
+    }
+    renderOffline();
+  }
+  async function removerItem(id) {
+    if (!confirm('Apagar do aparelho? Dá para baixar de novo depois.')) return;
+    await SoSMap.offline.remover(id);
+    if (id === 'mapa') ativarMapaOffline();
+    renderOffline();
+  }
+  $('#off-all').onclick = async () => {
+    for (const it of SoSMap.offline.itens) if (SoSMap.offline.estado(it.id) !== 'ok') await baixarItem(it.id);
+  };
+  // No app instalado: na primeira abertura, oferece o download; depois, avisa quando houver versão nova
+  if (ehApk || matchMedia('(display-mode: standalone)').matches) {
+    setTimeout(async () => {
+      const off = SoSMap.offline;
+      const falta = off.itens.some((it) => off.estado(it.id) === 'nao');
+      if (falta && !localStorage.getItem('sosmap.offline.oferecido')) {
+        localStorage.setItem('sosmap.offline.oferecido', '1');
+        renderOffline(); abrir(offDlg);
+      } else if (navigator.onLine) {
+        for (const it of off.itens) { try { await off.carregarInfo(it.id); } catch (e) { /* ignora */ } }
+        if (off.itens.some((it) => off.estado(it.id) === 'desatualizado')) toast('Há bases novas para uso offline: toque em ⬇ para atualizar.');
+      }
+    }, 1500);
   }
 
   let toastTimer;

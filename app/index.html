@@ -16,6 +16,7 @@
     <div class="brand">SoSMap <span>Finder</span></div>
     <div class="top-actions">
       <div id="gps-status" class="gps-status" title="Status do GPS">GPS…</div>
+      <button id="btn-offline" class="top-btn" aria-label="Uso offline">⬇</button>
       <button id="btn-bases" class="top-btn" aria-label="Bases de dados">☰</button>
     </div>
   </header>
@@ -48,9 +49,21 @@
     <div id="bases-list"></div>
   </dialog>
 
+  <dialog id="offline-dialog" class="sheet">
+    <div class="sheet-head"><b>Uso offline</b><button class="sheet-close" aria-label="Fechar">✕</button></div>
+    <p class="off-hint">Baixe uma vez, de preferência no Wi-Fi. Depois o app funciona sem sinal e se atualiza sozinho quando houver internet.</p>
+    <div id="offline-list"></div>
+    <div class="off-actions"><button id="off-all" class="btn-scan">Baixar tudo</button></div>
+    <p id="off-net" class="off-hint"></p>
+    <p id="off-apk" class="off-hint" hidden>No Android, instale o app: <a href="../apk/sosmap-finder.apk" download>baixar o APK do SoSMap Finder</a>.</p>
+  </dialog>
+
   <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/pmtiles/pmtiles.js"></script>
+  <script src="vendor/protomaps-leaflet/protomaps-leaflet.js"></script>
   <script src="js/geo.js"></script>
   <script src="js/core.js"></script>
+  <script src="js/offline.js"></script>
   <!-- Módulos de varredura: cada um chama SoSMap.registerModule(...) -->
   <script src="js/modules/demo.js"></script>
   <script src="../ambiental/ambiental.js"></script>
