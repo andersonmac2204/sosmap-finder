@@ -4,7 +4,7 @@
  * busca sempre a versão nova quando há internet (network-first).
  * Fase 2 (offline): adicionar cache de tiles do mapa da região de trabalho.
  */
-const VERSION = 'sosmap-v6';
+const VERSION = 'sosmap-v7';
 const CAR_CACHE = 'sosmap-car-v1'; // blocos do CAR: cache sob demanda, sobrevive a novas versões do app
 const ENEL_CACHE = 'sosmap-enel-v1'; // blocos da rede ENEL, idem
 const TILE_CACHE = 'sosmap-tiles-v1'; // mapa de fundo: guarda as áreas já vistas (sem baixar em massa)

@@ -124,3 +124,11 @@ body { display: flex; flex-direction: column; overflow: hidden; }
 .sheet-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; }
 .sheet-close { border: 0; background: transparent; font-size: 20px; padding: 4px 8px; }
 .popup td { word-break: break-word; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+.chip { --c: #475569; flex-shrink: 0; border: 1.5px solid var(--c); background: #fff; color: var(--c); border-radius: 16px; padding: 5px 11px; font-size: 13px; font-weight: 600; }
+.chip span { font-weight: 400; opacity: .8; }
+.chip.on { background: var(--c); color: #fff; }
+.item .side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.row-nav { font-size: 12px; font-weight: 600; color: var(--primary); border: 1px solid var(--primary); border-radius: 6px; padding: 3px 7px; text-decoration: none; white-space: nowrap; }
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tab { flex: 1 0 auto; font-size: 13px; padding: 9px 8px; white-space: nowrap; }
