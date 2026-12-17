@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths: ['.github/workflows/mapa-offline.yml', 'mapa/gerar.trigger']
+concurrency: { group: mapa, cancel-in-progress: true }
 permissions:
   contents: write
 jobs:
@@ -37,4 +38,4 @@ jobs:
         run: |
           git config user.name "sosmap-bot"; git config user.email "actions@users.noreply.github.com"
           mkdir -p mapa && mv mapa-build.log mapa/build.log || true
-          git add -A mapa && git commit -m "Mapa offline do Ceará (gerado automaticamente)" && git push || echo "nada para gravar"
+          git add -A mapa && git commit -m "Mapa offline do Ceará (gerado automaticamente)" && git pull --rebase && git push || echo "nada para gravar"

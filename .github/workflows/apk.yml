@@ -1,0 +1,30 @@
+# Compila o APK (sem assinatura) a partir de android/ e grava em apk/.
+# A assinatura é feita fora do GitHub (a chave não fica no repositório público).
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['android/**', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Compilar
+        run: |
+          set -euo pipefail
+          exec > >(tee apk-build.log) 2>&1
+          cd android && gradle --no-daemon assembleRelease
+          mkdir -p ../apk && cp app/build/outputs/apk/release/app-release-unsigned.apk ../apk/sosmap-finder-unsigned.apk
+      - name: Gravar no repositório
+        if: always()
+        run: |
+          git config user.name "sosmap-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p apk && mv apk-build.log apk/build.log || true
+          git add -A apk && git commit -m "APK sem assinatura (gerado automaticamente)" && git pull --rebase && git push || echo "nada para gravar"

@@ -1,0 +1,21 @@
+plugins { id 'com.android.application' }
+// APK "casca" (Trusted Web Activity): abre o SoSMap Finder publicado em tela cheia, usando o Chrome do aparelho.
+// O conteúdo (app, mapa, bases) vem do site e se atualiza sozinho; este APK só muda se mudar o endereço/ícone.
+def siteHost = 'sosmap-finder.pages.dev'
+def startUrl = 'https://sosmap-finder.pages.dev/app/?apk=1'
+android {
+    namespace 'dev.sosmap.finder'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.sosmap.finder'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        manifestPlaceholders = [hostName: siteHost, defaultUrl: startUrl]
+        resValue 'string', 'assetStatements', "[{\\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${siteHost}\\\"}}]"
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }
