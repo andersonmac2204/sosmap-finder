@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "dev.sosmap.finder",
+    "sha256_cert_fingerprints": ["2D:D6:A6:F5:9F:06:81:19:49:8B:B9:B7:FA:C6:73:E6:2E:B6:B2:0B:D3:85:85:8B:CA:81:F2:B0:9A:6F:22:4D"]
+  }
+}]

@@ -1,0 +1,41 @@
+# Gera o mapa offline do Ceará (PMTiles, a partir do build diário da Protomaps/OpenStreetMap)
+# e grava em mapa/ em partes de 20 MB (limite do Cloudflare Pages é 25 MB por arquivo).
+# Roda ao mudar este arquivo ou manualmente (Actions > Mapa offline > Run workflow).
+name: Mapa offline
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/mapa-offline.yml', 'mapa/gerar.trigger']
+concurrency: { group: mapa, cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  mapa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar mapa
+        run: |
+          set -euo pipefail
+          exec > >(tee mapa-build.log) 2>&1
+          curl -sSL -o pm.tgz "$(curl -sSL https://api.github.com/repos/protomaps/go-pmtiles/releases/latest | jq -r '.assets[].browser_download_url' | grep -i 'linux_x86_64.tar.gz$' | head -1)"
+          tar xzf pm.tgz pmtiles && ./pmtiles version || true
+          KEY=$(curl -sSL https://build-metadata.protomaps.dev/builds.json | jq -r '[.[].key] | sort | last')
+          echo "Build: $KEY"
+          ./pmtiles extract "https://build.protomaps.com/$KEY" ce.pmtiles --bbox=-41.6,-8.0,-37.1,-2.6 --maxzoom=15 --download-threads=8
+          ./pmtiles show ce.pmtiles | head -30
+          rm -f mapa/ce.pmtiles.* && mkdir -p mapa
+          split -b 20000000 -d -a 3 ce.pmtiles mapa/ce.pmtiles.
+          BYTES=$(stat -c %s ce.pmtiles)
+          VERSAO="${KEY%.pmtiles}"
+          PARTES=$(cd mapa && ls ce.pmtiles.* | jq -R . | jq -s -c .)
+          jq -n --arg v "$VERSAO" --argjson b "$BYTES" --argjson p "$PARTES" \
+            '{versao:$v, fonte:"OpenStreetMap (Protomaps basemap v4)", bbox:[-41.6,-8.0,-37.1,-2.6], maxzoom:15, bytes:$b, parte_bytes:20000000, partes:$p}' > mapa/index.json
+          cat mapa/index.json
+          rm -f mapa/gerar.trigger
+      - name: Gravar no repositório
+        if: always()
+        run: |
+          git config user.name "sosmap-bot"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p mapa && mv mapa-build.log mapa/build.log || true
+          git add -A mapa && git commit -m "Mapa offline do Ceará (gerado automaticamente)" && git pull --rebase && git push || echo "nada para gravar"
