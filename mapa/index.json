@@ -1,0 +1,27 @@
+{
+  "versao": "20261216",
+  "fonte": "OpenStreetMap (Protomaps basemap v4)",
+  "bbox": [
+    -41.6,
+    -8.0,
+    -37.1,
+    -2.6
+  ],
+  "maxzoom": 15,
+  "bytes": 221260581,
+  "parte_bytes": 20000000,
+  "partes": [
+    "ce.pmtiles.000",
+    "ce.pmtiles.001",
+    "ce.pmtiles.002",
+    "ce.pmtiles.003",
+    "ce.pmtiles.004",
+    "ce.pmtiles.005",
+    "ce.pmtiles.006",
+    "ce.pmtiles.007",
+    "ce.pmtiles.008",
+    "ce.pmtiles.009",
+    "ce.pmtiles.010",
+    "ce.pmtiles.011"
+  ]
+}

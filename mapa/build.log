@@ -1,0 +1,63 @@
+pmtiles 1.31.2, commit a3e4951ea6a0477b784c27c1dcbfd9c130878c5a, built at 2026-07-22T18:59:03Z
+Build: 20261216.pmtiles
+2026/12/17 03:32:48 extract.go:401: fetching 17 dirs, 17 chunks, 9 requests
+2026/12/17 03:32:50 extract.go:441: Region tiles 271745, result tile entries 224804
+2026/12/17 03:32:50 extract.go:450: fetching 224804 tiles, 592 chunks, 66 requests
+fetching chunks   0% |                                  | ( 0 B/221 MB) [0s:0s]                                                                               fetching chunks   0% |                 | (2.9 kB/221 MB, 13 kB/s) [0s:4h41m20s]                                                                               fetching chunks   1% |                         | (3.9/221 MB, 14 MB/s) [0s:15s]                                                                               fetching chunks   5% |█                          | (12/221 MB, 35 MB/s) [0s:6s]                                                                               fetching chunks  13% |███                        | (29/221 MB, 70 MB/s) [0s:2s]                                                                               fetching chunks  21% |█████                      | (47/221 MB, 99 MB/s) [0s:1s]                                                                               fetching chunks  37% |█████████                 | (82/221 MB, 110 MB/s) [0s:1s]                                                                               fetching chunks  46% |███████████              | (103/221 MB, 110 MB/s) [0s:1s]                                                                               fetching chunks  53% |█████████████            | (118/221 MB, 110 MB/s) [0s:0s]                                                                               fetching chunks  56% |██████████████           | (126/221 MB, 110 MB/s) [0s:0s]                                                                               fetching chunks  61% |███████████████          | (135/221 MB, 110 MB/s) [0s:0s]                                                                               fetching chunks  66% |████████████████         | (148/221 MB, 110 MB/s) [0s:0s]                                                                               fetching chunks  72% |██████████████████       | (160/221 MB, 110 MB/s) [0s:0s]                                                                               fetching chunks  74% |██████████████████       | (165/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  76% |███████████████████      | (169/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  79% |███████████████████      | (174/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  81% |████████████████████     | (179/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  83% |████████████████████     | (184/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  86% |█████████████████████    | (191/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  86% |█████████████████████    | (192/221 MB, 165 MB/s) [1s:0s]                                                                               fetching chunks  87% |█████████████████████    | (194/221 MB, 129 MB/s) [1s:0s]                                                                               fetching chunks  90% |██████████████████████   | (201/221 MB, 129 MB/s) [1s:0s]                                                                               fetching chunks  92% |███████████████████████  | (204/221 MB, 129 MB/s) [1s:0s]                                                                               fetching chunks  94% |███████████████████████  | (208/221 MB, 129 MB/s) [1s:0s]                                                                               fetching chunks  94% |███████████████████████  | (209/221 MB, 129 MB/s) [1s:0s]                                                                               fetching chunks  96% |████████████████████████ | (213/221 MB, 129 MB/s) [1s:0s]                                                                               fetching chunks  97% |████████████████████████ | (214/221 MB, 107 MB/s) [2s:0s]                                                                               fetching chunks  97% |████████████████████████ | (215/221 MB, 107 MB/s) [2s:0s]                                                                               fetching chunks  98% |████████████████████████ | (217/221 MB, 107 MB/s) [2s:0s]                                                                               fetching chunks  98% |████████████████████████ | (217/221 MB, 107 MB/s) [2s:0s]                                                                               fetching chunks  98% |████████████████████████ | (218/221 MB, 107 MB/s) [2s:0s]                                                                               fetching chunks  99% |████████████████████████ | (219/221 MB, 107 MB/s) [2s:0s]                                                                               fetching chunks  99% |█████████████████████████ | (219/221 MB, 87 MB/s) [2s:0s]                                                                               fetching chunks  99% |█████████████████████████ | (220/221 MB, 87 MB/s) [2s:0s]                                                                               fetching chunks  99% |█████████████████████████ | (220/221 MB, 87 MB/s) [2s:0s]                                                                               fetching chunks  99% |█████████████████████████ | (221/221 MB, 87 MB/s) [2s:0s]                                                                               fetching chunks  99% |█████████████████████████ | (221/221 MB, 73 MB/s) [3s:0s]                                                                               fetching chunks  99% |█████████████████████████ | (221/221 MB, 73 MB/s) [3s:0s]                                                                               fetching chunks 100% |██████████████████████████| (221/221 MB, 71 MB/s)
+2026/12/17 03:32:54 extract.go:606: Completed in 6.158763979s with 8 download threads (36501.47979496992 tiles/s).
+2026/12/17 03:32:54 extract.go:611: Extract required 78 total requests.
+2026/12/17 03:32:54 extract.go:612: Extract transferred 232 MB (overfetch 0.05) for an archive size of 221 MB
+pmtiles spec version: 3
+tile type: mvt
+bounds: (long: -41.600000, lat: -8.000000) (long: -37.100000, lat: -2.600000)
+min zoom: 0
+max zoom: 15
+center: (long: -39.350000, lat: -5.300000)
+center zoom: 0
+addressed tiles count: 271745
+tile entries count: 224804
+tile contents count: 214179
+clustered: true
+internal compression: gzip
+tile compression: gzip
+planetiler:osm:osmosisreplicationtime 2026-12-16T04:00:00Z
+planetiler:osm:osmosisreplicationurl https://planet.osm.org/replication/hour/
+attribution <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap</a>
+pgf:devanagari:name NotoSansDevanagari-Regular
+planetiler:buildtime 2026-03-28T14:41:39.524Z
+planetiler:version 0.10.2
+type baselayer
+version 4.15.2
+vector_layers <object, use --metadata to view full JSON metadata>
+description Basemap layers derived from OpenStreetMap and Natural Earth
+name Protomaps Basemap
+pgf:devanagari:version 1
+planetiler:githash 0e5588c4a6e8c29a270a33afe8df62027d889604
+planetiler:osm:osmosisreplicationseq 124989
+{
+  "versao": "20261216",
+  "fonte": "OpenStreetMap (Protomaps basemap v4)",
+  "bbox": [
+    -41.6,
+    -8.0,
+    -37.1,
+    -2.6
+  ],
+  "maxzoom": 15,
+  "bytes": 221260581,
+  "parte_bytes": 20000000,
+  "partes": [
+    "ce.pmtiles.000",
+    "ce.pmtiles.001",
+    "ce.pmtiles.002",
+    "ce.pmtiles.003",
+    "ce.pmtiles.004",
+    "ce.pmtiles.005",
+    "ce.pmtiles.006",
+    "ce.pmtiles.007",
+    "ce.pmtiles.008",
+    "ce.pmtiles.009",
+    "ce.pmtiles.010",
+    "ce.pmtiles.011"
+  ]
+}
