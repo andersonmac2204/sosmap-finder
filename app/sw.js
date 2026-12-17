@@ -7,6 +7,8 @@
 const VERSION = 'sosmap-v6';
 const CAR_CACHE = 'sosmap-car-v1'; // blocos do CAR: cache sob demanda, sobrevive a novas versões do app
 const ENEL_CACHE = 'sosmap-enel-v1'; // blocos da rede ENEL, idem
+const TILE_CACHE = 'sosmap-tiles-v1'; // mapa de fundo: guarda as áreas já vistas (sem baixar em massa)
+const TILE_MAX = 4000;               // ~60-100 MB no máximo
 const APP_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/geo.js', 'js/core.js', 'js/app.js', 'js/modules/demo.js',
@@ -21,13 +23,22 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== CAR_CACHE && k !== ENEL_CACHE).map((k) => caches.delete(k))))
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => ![VERSION, CAR_CACHE, ENEL_CACHE, TILE_CACHE].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return; // tiles e externos: direto na rede
+  if (e.request.method !== 'GET') return;
+  if (/tile\.openstreetmap\.org$|arcgisonline\.com$/.test(url.hostname)) {
+    // tiles do mapa: usa a rede quando há sinal e guarda; sem sinal, mostra o que já foi visto
+    e.respondWith(caches.open(TILE_CACHE).then((c) => fetch(e.request).then((res) => {
+      if (res.ok) { c.put(e.request, res.clone()); trimTiles(c); }
+      return res;
+    }).catch(() => c.match(e.request).then((hit) => hit || Response.error()))));
+    return;
+  }
+  if (url.origin !== location.origin) return; // outros externos: direto na rede
   const bloco = url.pathname.includes('/ambiental/dados/car/') ? CAR_CACHE : url.pathname.includes('/dados/enel/tiles/') ? ENEL_CACHE : null;
   if (bloco && !url.pathname.endsWith('index.json')) {
     // cache-first: cada bloco (CAR ou ENEL) é baixado uma vez e fica no aparelho
@@ -46,3 +57,13 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
+
+let trimming = false;
+async function trimTiles(c) {
+  if (trimming || Math.random() > 0.05) return; // confere de vez em quando
+  trimming = true;
+  try {
+    const keys = await c.keys();
+    for (let i = 0; i < keys.length - TILE_MAX; i++) await c.delete(keys[i]);
+  } finally { trimming = false; }
+}

@@ -19,10 +19,10 @@
   // preferCanvas: desenha linhas/polígonos num canvas só (bem mais leve em celular simples)
   const map = L.map('map', { zoomControl: false, preferCanvas: true, tap: false }).setView([-3.7319, -38.5267], 12);
   const ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; OpenStreetMap',
+    maxZoom: 19, attribution: '&copy; OpenStreetMap', crossOrigin: '', // CORS: permite guardar no cache sem inflar o espaço
   }).addTo(map);
   const satelite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 19, attribution: 'Imagens &copy; Esri',
+    maxZoom: 19, attribution: 'Imagens &copy; Esri', crossOrigin: '',
   });
   L.control.layers({ Ruas: ruas, 'Satélite': satelite }, null, { position: 'topleft' }).addTo(map);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
