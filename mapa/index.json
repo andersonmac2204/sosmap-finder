@@ -1,5 +1,5 @@
 {
-  "versao": "20261216",
+  "versao": "20261217",
   "fonte": "OpenStreetMap (Protomaps basemap v4)",
   "bbox": [
     -41.6,
@@ -8,7 +8,7 @@
     -2.6
   ],
   "maxzoom": 15,
-  "bytes": 221260581,
+  "bytes": 221277272,
   "parte_bytes": 20000000,
   "partes": [
     "ce.pmtiles.000",
