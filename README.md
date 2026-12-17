@@ -1,0 +1,11 @@
+# SoSMap Finder
+
+App web (PWA) para colaboradores em campo da ENEL CE: posição GPS, varredura em 1/3/5 km,
+rede ENEL (alimentadores) mais próxima e checagem ambiental (APA, APP, Reserva Legal, UC, CAR).
+
+- `app/` — o app (ver `app/README.md` e `app/MODULOS.md`)
+- `enel/` — módulo de busca da rede ENEL; base em blocos em `dados/enel/`
+- `ambiental/` — módulo ambiental; bases em `ambiental/dados/` (rev40 + CAR em blocos)
+- `deploy/build-site.sh` — monta só o que é publicado
+
+Publicação (Cloudflare Pages): sem comando de build, diretório de saída `/` (raiz). O endereço abre em `/app/`.

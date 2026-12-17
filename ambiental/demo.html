@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoSMap — Teste do módulo ambiental</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  body{margin:0;font:15px system-ui,sans-serif}
+  #bar{padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#f3f3f3}
+  #map{height:55vh}
+  #out{padding:10px}
+  .card{border-left:5px solid #999;padding:6px 8px;margin:6px 0;background:#fafafa}
+  .alerta{background:#fde2e2;padding:8px;font-weight:600}
+  .ok{background:#e2f7e2;padding:8px;font-weight:600}
+  button,select{font-size:15px;padding:6px 10px}
+  small{color:#555}
+</style>
+</head>
+<body>
+<div id="bar">
+  <input type="file" id="arq" accept=".kml,.kmz" multiple>
+  <select id="raio"><option value="1">1 km</option><option value="3">3 km</option><option value="5" selected>5 km</option></select>
+  <button id="gps">📍 Varrer na minha posição</button>
+  <small id="bases"></small>
+</div>
+<div id="map"></div>
+<div id="out"><small>Toque no mapa para simular uma posição, ou use o GPS.</small></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="ambiental.js"></script>
+<script>
+const amb = SoSAmbiental.create();
+const map = L.map('map').setView([-3.76, -38.49], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+const camada = L.layerGroup().addTo(map);
+const $ = id => document.getElementById(id);
+const atualizaBases = () => $('bases').textContent = amb.camadas.map(c => `${c.arquivo} (${c.feicoes})`).join(' · ') || 'nenhuma base';
+
+// Carrega os exemplos (se a página estiver servida por http)
+// Base real pré-processada; se não existir, usa os exemplos fictícios
+amb.loadUrl('dados/ambiental-ce-rev40.geojson.gz').catch(() =>
+  Promise.allSettled(['exemplos/ucs_exemplo.kml','exemplos/app_exemplo.kml','exemplos/car_reserva_legal_exemplo.kmz'].map(u => amb.loadUrl(u)))
+).then(atualizaBases);
+
+$('arq').onchange = async e => {
+  amb.clear();
+  for (const f of e.target.files) { try { await amb.loadFile(f); } catch (err) { alert(f.name + ': ' + err.message); } }
+  atualizaBases();
+};
+
+function varrer(lat, lon) {
+  const km = +$('raio').value;
+  const r = amb.scan(lat, lon, km);
+  camada.clearLayers();
+  L.circle([lat, lon], { radius: km * 1000, color: '#1f77b4', fill: false, dashArray: '6' }).addTo(camada);
+  L.circleMarker([lat, lon], { radius: 7, color: '#000', fillColor: '#1f77b4', fillOpacity: 1 }).addTo(camada);
+  L.geoJSON(amb.toGeoJSON(r), {
+    style: f => ({ color: f.properties.cor, dashArray: f.properties.estimada ? '4' : null, weight: f.properties.dentro ? 3 : 1, fillOpacity: f.properties.dentro ? .35 : .15 }),
+    onEachFeature: (f, l) => l.bindPopup(`<b>${f.properties.categoria}</b> ${f.properties.nome}`),
+  }).addTo(camada);
+  const card = i => `<div class="card" style="border-color:${i.cor}"><b>${i.categoriaNome}</b>${i.esfera ? ' (' + i.esfera + ')' : ''} · ${i.nome}<br>
+    <small>${i.dentro ? (i.obs || 'VOCÊ ESTÁ DENTRO') : SoSAmbiental.fmtDist(i.distanciaM) + ' ' + i.direcao}${i.pasta ? ' · ' + i.pasta : ''}</small>
+    ${Object.entries(i.atributos).slice(0, 8).map(([k, v]) => `<br><small>${k}: ${v}</small>`).join('')}</div>`;
+  $('out').innerHTML = `<div class="${r.restrito ? 'alerta' : 'ok'}">${r.resumo}</div>` + r.dentro.map(card).join('') + r.noRaio.map(card).join('');
+}
+map.on('click', e => varrer(e.latlng.lat, e.latlng.lng));
+$('gps').onclick = () => navigator.geolocation.getCurrentPosition(
+  p => { map.setView([p.coords.latitude, p.coords.longitude], 13); varrer(p.coords.latitude, p.coords.longitude); },
+  err => alert('GPS: ' + err.message), { enableHighAccuracy: true, timeout: 15000 });
+</script>
+</body>
+</html>

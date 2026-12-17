@@ -1,0 +1,3 @@
+{ "name": "sosmap-enel", "version": "0.1.0", "type": "module", "private": true,
+  "scripts": { "test": "node --test test/*.test.mjs", "build-geojson": "node tools/kmz-to-geojson.mjs" },
+  "dependencies": { "@xmldom/xmldom": "^0.9.0" } }

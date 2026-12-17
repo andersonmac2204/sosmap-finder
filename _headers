@@ -1,0 +1,6 @@
+/app/sw.js
+  Cache-Control: no-cache
+/dados/enel/tiles/*
+  Cache-Control: public, max-age=86400
+/ambiental/dados/car/*
+  Cache-Control: public, max-age=86400

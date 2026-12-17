@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>ENEL CE - amostra SINTÉTICA</name>
+<Folder><name>SE Aldeota</name>
+<Placemark><name>SE Aldeota (área)</name>
+<ExtendedData><Data name="TIPO"><value>SUBESTACAO</value></Data><Data name="TENSAO_KV"><value>69/13.8</value></Data></ExtendedData>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-38.504735,-3.718964,0 -38.503654,-3.718964,0 -38.503654,-3.717886,0 -38.504735,-3.717886,0 -38.504735,-3.718964,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Alimentador ALD011I</name>
+<description>Circuito de média tensão ALD011I</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">ALD011I</SimpleData><SimpleData name="SUBESTACAO">SE Aldeota</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.504194,-3.718425,0 -38.505040,-3.716344,0 -38.505628,-3.714176,0 -38.506910,-3.712331,0 -38.508139,-3.710449,0 -38.509563,-3.708710,0 -38.511502,-3.707571,0 -38.513435,-3.706420,0 -38.515653,-3.706044,0 -38.517889,-3.705786,0 -38.520081,-3.706297,0 -38.521992,-3.707483,0 -38.523827,-3.708782,0 -38.525937,-3.709564,0 -38.527720,-3.710934,0 -38.529157,-3.712662,0 -38.530764,-3.714235,0 -38.532821,-3.715146,0 -38.534930,-3.715929,0 -38.536968,-3.716883,0 -38.539214,-3.717012,0 -38.541269,-3.717929,0 -38.543499,-3.718228,0 -38.545648,-3.718896,0 -38.547522,-3.720139,0 -38.548935,-3.721887,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave ALD011I-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-108</td></tr></table>]]></description>
+<Point><coordinates>-38.515653,-3.706044,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD011I-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-116</td></tr></table>]]></description>
+<Point><coordinates>-38.530764,-3.714235,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD011I-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-124</td></tr></table>]]></description>
+<Point><coordinates>-38.547522,-3.720139,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador ALD012J</name>
+<description>Circuito de média tensão ALD012J</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">ALD012J</SimpleData><SimpleData name="SUBESTACAO">SE Aldeota</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.504194,-3.718425,0 -38.501965,-3.718734,0 -38.499730,-3.718471,0 -38.497483,-3.718354,0 -38.495236,-3.718486,0 -38.492988,-3.718390,0 -38.490737,-3.718379,0 -38.488627,-3.717599,0 -38.486916,-3.716140,0 -38.485593,-3.714323,0 -38.484021,-3.712716,0 -38.482546,-3.711020,0 -38.481338,-3.709125,0 -38.480004,-3.707316,0 -38.478738,-3.705459,0 -38.477786,-3.703425,0 -38.476384,-3.701668,0 -38.474720,-3.700155,0 -38.473400,-3.698337,0 -38.471973,-3.696600,0 -38.470512,-3.694892,0 -38.468610,-3.693692,0 -38.466520,-3.692858,0 -38.464601,-3.691684,0 -38.462382,-3.691313,0 -38.460377,-3.690293,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave ALD012J-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-208</td></tr></table>]]></description>
+<Point><coordinates>-38.486916,-3.716140,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD012J-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-216</td></tr></table>]]></description>
+<Point><coordinates>-38.476384,-3.701668,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD012J-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-224</td></tr></table>]]></description>
+<Point><coordinates>-38.462382,-3.691313,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador ALD013K</name>
+<description>Circuito de média tensão ALD013K</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">ALD013K</SimpleData><SimpleData name="SUBESTACAO">SE Aldeota</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.504194,-3.718425,0 -38.504545,-3.720644,0 -38.504272,-3.722873,0 -38.503979,-3.725099,0 -38.502901,-3.727071,0 -38.502098,-3.729169,0 -38.501755,-3.731389,0 -38.501543,-3.733624,0 -38.502002,-3.735823,0 -38.502130,-3.738065,0 -38.502606,-3.740260,0 -38.503246,-3.742413,0 -38.504023,-3.744521,0 -38.504725,-3.746654,0 -38.505976,-3.748521,0 -38.507800,-3.749837,0 -38.509597,-3.751189,0 -38.511555,-3.752296,0 -38.513012,-3.754007,0 -38.514726,-3.755463,0 -38.516599,-3.756708,0 -38.518808,-3.757140,0 -38.521054,-3.756995,0 -38.523291,-3.757237,0 -38.525497,-3.757682,0 -38.527743,-3.757827,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave ALD013K-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-308</td></tr></table>]]></description>
+<Point><coordinates>-38.502002,-3.735823,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD013K-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-316</td></tr></table>]]></description>
+<Point><coordinates>-38.509597,-3.751189,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD013K-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-324</td></tr></table>]]></description>
+<Point><coordinates>-38.525497,-3.757682,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador ALD014L</name>
+<description>Circuito de média tensão ALD014L</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">ALD014L</SimpleData><SimpleData name="SUBESTACAO">SE Aldeota</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.504194,-3.718425,0 -38.506333,-3.719126,0 -38.508212,-3.720361,0 -38.509630,-3.722105,0 -38.510357,-3.724230,0 -38.511521,-3.726153,0 -38.512072,-3.728330,0 -38.512173,-3.730574,0 -38.512078,-3.732817,0 -38.512646,-3.734991,0 -38.512465,-3.737229,0 -38.512193,-3.739458,0 -38.512010,-3.741697,0 -38.512512,-3.743886,0 -38.513552,-3.745877,0 -38.515122,-3.747487,0 -38.516382,-3.749347,0 -38.517513,-3.751289,0 -38.518418,-3.753345,0 -38.519904,-3.755032,0 -38.521896,-3.756076,0 -38.523523,-3.757628,0 -38.524698,-3.759544,0 -38.525437,-3.761665,0 -38.525709,-3.763894,0 -38.525954,-3.766127,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave ALD014L-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-408</td></tr></table>]]></description>
+<Point><coordinates>-38.512078,-3.732817,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD014L-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-416</td></tr></table>]]></description>
+<Point><coordinates>-38.516382,-3.749347,0</coordinates></Point></Placemark>
+<Placemark><name>Chave ALD014L-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>ALD014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-424</td></tr></table>]]></description>
+<Point><coordinates>-38.525709,-3.763894,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>SE Messejana</name>
+<Placemark><name>SE Messejana (área)</name>
+<ExtendedData><Data name="TIPO"><value>SUBESTACAO</value></Data><Data name="TENSAO_KV"><value>69/13.8</value></Data></ExtendedData>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-38.473227,-3.813287,0 -38.472147,-3.813287,0 -38.472147,-3.812209,0 -38.473227,-3.812209,0 -38.473227,-3.813287,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Alimentador MES011I</name>
+<description>Circuito de média tensão MES011I</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">MES011I</SimpleData><SimpleData name="SUBESTACAO">SE Messejana</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.472687,-3.812748,0 -38.472993,-3.810523,0 -38.474136,-3.808589,0 -38.475403,-3.806733,0 -38.476858,-3.805019,0 -38.478219,-3.803230,0 -38.478856,-3.801076,0 -38.479158,-3.798851,0 -38.479432,-3.796622,0 -38.479495,-3.794377,0 -38.479242,-3.792145,0 -38.479785,-3.789966,0 -38.479615,-3.787727,0 -38.478951,-3.785581,0 -38.477681,-3.783726,0 -38.476009,-3.782223,0 -38.474472,-3.780582,0 -38.473073,-3.778823,0 -38.472294,-3.776716,0 -38.471293,-3.774705,0 -38.471044,-3.772473,0 -38.471569,-3.770289,0 -38.472585,-3.768285,0 -38.474100,-3.766624,0 -38.475816,-3.765170,0 -38.477933,-3.764408,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave MES011I-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-508</td></tr></table>]]></description>
+<Point><coordinates>-38.479432,-3.796622,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES011I-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-516</td></tr></table>]]></description>
+<Point><coordinates>-38.474472,-3.780582,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES011I-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-524</td></tr></table>]]></description>
+<Point><coordinates>-38.475816,-3.765170,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador MES012J</name>
+<description>Circuito de média tensão MES012J</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">MES012J</SimpleData><SimpleData name="SUBESTACAO">SE Messejana</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.472687,-3.812748,0 -38.470803,-3.811519,0 -38.469400,-3.809764,0 -38.468196,-3.807866,0 -38.467784,-3.805658,0 -38.466737,-3.803670,0 -38.465512,-3.801785,0 -38.464860,-3.799636,0 -38.464645,-3.797400,0 -38.464704,-3.795155,0 -38.465007,-3.792930,0 -38.465959,-3.790895,0 -38.466312,-3.788677,0 -38.465784,-3.786494,0 -38.465315,-3.784298,0 -38.464875,-3.782095,0 -38.465177,-3.779870,0 -38.466162,-3.777850,0 -38.467392,-3.775970,0 -38.468954,-3.774353,0 -38.470041,-3.772386,0 -38.471615,-3.770781,0 -38.473675,-3.769876,0 -38.475282,-3.768304,0 -38.476853,-3.766696,0 -38.478811,-3.765589,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave MES012J-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-608</td></tr></table>]]></description>
+<Point><coordinates>-38.464645,-3.797400,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES012J-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-616</td></tr></table>]]></description>
+<Point><coordinates>-38.465177,-3.779870,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES012J-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-624</td></tr></table>]]></description>
+<Point><coordinates>-38.476853,-3.766696,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador MES013K</name>
+<description>Circuito de média tensão MES013K</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">MES013K</SimpleData><SimpleData name="SUBESTACAO">SE Messejana</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.472687,-3.812748,0 -38.471910,-3.814856,0 -38.471181,-3.816980,0 -38.471299,-3.819223,0 -38.472057,-3.821338,0 -38.473137,-3.823308,0 -38.473823,-3.825447,0 -38.474276,-3.827647,0 -38.474132,-3.829888,0 -38.474477,-3.832107,0 -38.474880,-3.834317,0 -38.475763,-3.836383,0 -38.476357,-3.838549,0 -38.476459,-3.840792,0 -38.477113,-3.842941,0 -38.478532,-3.844684,0 -38.480382,-3.845964,0 -38.482488,-3.846757,0 -38.484726,-3.846997,0 -38.486968,-3.846805,0 -38.489199,-3.847104,0 -38.491434,-3.847371,0 -38.493623,-3.847894,0 -38.495466,-3.849183,0 -38.496702,-3.851060,0 -38.497589,-3.853124,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave MES013K-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-708</td></tr></table>]]></description>
+<Point><coordinates>-38.474132,-3.829888,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES013K-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-716</td></tr></table>]]></description>
+<Point><coordinates>-38.480382,-3.845964,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES013K-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-724</td></tr></table>]]></description>
+<Point><coordinates>-38.496702,-3.851060,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador MES014L</name>
+<description>Circuito de média tensão MES014L</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">MES014L</SimpleData><SimpleData name="SUBESTACAO">SE Messejana</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.472687,-3.812748,0 -38.474937,-3.812727,0 -38.477032,-3.811905,0 -38.479159,-3.811172,0 -38.480907,-3.809756,0 -38.481982,-3.807783,0 -38.482283,-3.805557,0 -38.482824,-3.803377,0 -38.483836,-3.801371,0 -38.485259,-3.799632,0 -38.487060,-3.798284,0 -38.489126,-3.797395,0 -38.491095,-3.796306,0 -38.492620,-3.794654,0 -38.493643,-3.792654,0 -38.494699,-3.790671,0 -38.495504,-3.788574,0 -38.495788,-3.786346,0 -38.496784,-3.784332,0 -38.497513,-3.782207,0 -38.497518,-3.779962,0 -38.497019,-3.777772,0 -38.496093,-3.775725,0 -38.495204,-3.773662,0 -38.494870,-3.771441,0 -38.494035,-3.769355,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave MES014L-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-808</td></tr></table>]]></description>
+<Point><coordinates>-38.483836,-3.801371,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES014L-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-816</td></tr></table>]]></description>
+<Point><coordinates>-38.495504,-3.788574,0</coordinates></Point></Placemark>
+<Placemark><name>Chave MES014L-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>MES014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-824</td></tr></table>]]></description>
+<Point><coordinates>-38.494870,-3.771441,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>SE Pici</name>
+<Placemark><name>SE Pici (área)</name>
+<ExtendedData><Data name="TIPO"><value>SUBESTACAO</value></Data><Data name="TENSAO_KV"><value>69/13.8</value></Data></ExtendedData>
+<Polygon><outerBoundaryIs><LinearRing><coordinates>-38.572251,-3.759388,0 -38.571171,-3.759388,0 -38.571171,-3.758310,0 -38.572251,-3.758310,0 -38.572251,-3.759388,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Alimentador PIC011I</name>
+<description>Circuito de média tensão PIC011I</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">PIC011I</SimpleData><SimpleData name="SUBESTACAO">SE Pici</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.571711,-3.758849,0 -38.571397,-3.756626,0 -38.570283,-3.754674,0 -38.569336,-3.752636,0 -38.568554,-3.750531,0 -38.567082,-3.748832,0 -38.565329,-3.747423,0 -38.564006,-3.745606,0 -38.563276,-3.743482,0 -38.563162,-3.741239,0 -38.562337,-3.739149,0 -38.561029,-3.737322,0 -38.560285,-3.735202,0 -38.559017,-3.733347,0 -38.557145,-3.732100,0 -38.555131,-3.731099,0 -38.553251,-3.729864,0 -38.551324,-3.728703,0 -38.549819,-3.727033,0 -38.549060,-3.724919,0 -38.547576,-3.723232,0 -38.545899,-3.721733,0 -38.544191,-3.720270,0 -38.542087,-3.719474,0 -38.540028,-3.718568,0 -38.537793,-3.718304,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave PIC011I-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-908</td></tr></table>]]></description>
+<Point><coordinates>-38.563276,-3.743482,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC011I-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-916</td></tr></table>]]></description>
+<Point><coordinates>-38.553251,-3.729864,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC011I-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC011I</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-924</td></tr></table>]]></description>
+<Point><coordinates>-38.540028,-3.718568,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador PIC012J</name>
+<description>Circuito de média tensão PIC012J</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">PIC012J</SimpleData><SimpleData name="SUBESTACAO">SE Pici</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.571711,-3.758849,0 -38.569462,-3.758770,0 -38.567273,-3.758249,0 -38.565199,-3.757375,0 -38.563351,-3.756094,0 -38.561418,-3.754943,0 -38.559742,-3.753444,0 -38.558167,-3.751841,0 -38.557127,-3.749849,0 -38.555499,-3.748298,0 -38.554064,-3.746568,0 -38.552688,-3.744791,0 -38.551196,-3.743109,0 -38.549247,-3.741988,0 -38.547372,-3.740745,0 -38.545192,-3.740185,0 -38.543012,-3.739627,0 -38.540819,-3.739126,0 -38.538616,-3.738665,0 -38.536748,-3.737413,0 -38.534942,-3.736072,0 -38.533531,-3.734323,0 -38.532907,-3.732165,0 -38.531788,-3.730217,0 -38.531213,-3.728045,0 -38.530685,-3.725862,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave PIC012J-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1008</td></tr></table>]]></description>
+<Point><coordinates>-38.557127,-3.749849,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC012J-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1016</td></tr></table>]]></description>
+<Point><coordinates>-38.543012,-3.739627,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC012J-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC012J</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1024</td></tr></table>]]></description>
+<Point><coordinates>-38.531213,-3.728045,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador PIC013K</name>
+<description>Circuito de média tensão PIC013K</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">PIC013K</SimpleData><SimpleData name="SUBESTACAO">SE Pici</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.571711,-3.758849,0 -38.572115,-3.761059,0 -38.572207,-3.763303,0 -38.572332,-3.765545,0 -38.572557,-3.767779,0 -38.573281,-3.769906,0 -38.573309,-3.772151,0 -38.573446,-3.774393,0 -38.573131,-3.776617,0 -38.572425,-3.778749,0 -38.572197,-3.780983,0 -38.571984,-3.783219,0 -38.571881,-3.785463,0 -38.572245,-3.787679,0 -38.573309,-3.789658,0 -38.574281,-3.791683,0 -38.575433,-3.793613,0 -38.576593,-3.795537,0 -38.577771,-3.797451,0 -38.579230,-3.799161,0 -38.580623,-3.800925,0 -38.582062,-3.802651,0 -38.583471,-3.804403,0 -38.585400,-3.805560,0 -38.587488,-3.806397,0 -38.589732,-3.806578,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave PIC013K-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1108</td></tr></table>]]></description>
+<Point><coordinates>-38.573131,-3.776617,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC013K-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1116</td></tr></table>]]></description>
+<Point><coordinates>-38.575433,-3.793613,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC013K-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC013K</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1124</td></tr></table>]]></description>
+<Point><coordinates>-38.587488,-3.806397,0</coordinates></Point></Placemark>
+<Placemark><name>Alimentador PIC014L</name>
+<description>Circuito de média tensão PIC014L</description>
+<ExtendedData><SchemaData schemaUrl="#rede"><SimpleData name="ALIMENTADOR">PIC014L</SimpleData><SimpleData name="SUBESTACAO">SE Pici</SimpleData><SimpleData name="TENSAO_KV">13.8</SimpleData><SimpleData name="FASES">ABC</SimpleData><SimpleData name="CONDUTOR">336.4 CA</SimpleData></SchemaData></ExtendedData>
+<LineString><coordinates>-38.571711,-3.758849,0 -38.573956,-3.758686,0 -38.576190,-3.758415,0 -38.578191,-3.757388,0 -38.579842,-3.755862,0 -38.581862,-3.754871,0 -38.584086,-3.754526,0 -38.586323,-3.754284,0 -38.588513,-3.754805,0 -38.590547,-3.755765,0 -38.592142,-3.757349,0 -38.593938,-3.758704,0 -38.595992,-3.759620,0 -38.598231,-3.759850,0 -38.600322,-3.760681,0 -38.602525,-3.761141,0 -38.604769,-3.761316,0 -38.606872,-3.762115,0 -38.609119,-3.762244,0 -38.611258,-3.761545,0 -38.613499,-3.761338,0 -38.615521,-3.760352,0 -38.617617,-3.759534,0 -38.619721,-3.758737,0 -38.621361,-3.757199,0 -38.622538,-3.755284,0</coordinates></LineString></Placemark>
+<Placemark><name>Chave PIC014L-8</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1208</td></tr></table>]]></description>
+<Point><coordinates>-38.588513,-3.754805,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC014L-16</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1216</td></tr></table>]]></description>
+<Point><coordinates>-38.604769,-3.761316,0</coordinates></Point></Placemark>
+<Placemark><name>Chave PIC014L-24</name>
+<description><![CDATA[<table><tr><td>EQUIPAMENTO</td><td>Chave fusível</td></tr><tr><td>ALIMENTADOR</td><td>PIC014L</td></tr><tr><td>NUM_OPERACIONAL</td><td>CF-1224</td></tr></table>]]></description>
+<Point><coordinates>-38.621361,-3.757199,0</coordinates></Point></Placemark>
+</Folder>
+</Document></kml>

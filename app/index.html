@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5394">
+  <title>SoSMap Finder</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SoSMap <span>Finder</span></div>
+    <div id="gps-status" class="gps-status" title="Status do GPS">GPS…</div>
+  </header>
+
+  <div id="map"></div>
+
+  <button id="btn-locate" class="fab fab-locate" aria-label="Centralizar na minha posição">◎</button>
+
+  <section id="panel" class="panel">
+    <div class="panel-handle" id="panel-handle" aria-label="Expandir resultados"></div>
+
+    <div class="controls">
+      <div class="radius" role="radiogroup" aria-label="Raio da varredura">
+        <button class="radius-btn active" data-km="1">1 km</button>
+        <button class="radius-btn" data-km="3">3 km</button>
+        <button class="radius-btn" data-km="5">5 km</button>
+      </div>
+      <button id="btn-scan" class="btn-scan">Varrer área</button>
+    </div>
+
+    <div id="point-info" class="point-info">Aguardando localização… (toque e segure no mapa para escolher um ponto)</div>
+
+    <div id="results" class="results"></div>
+
+    <details class="bases">
+      <summary>Bases de dados</summary>
+      <div id="bases-list"></div>
+    </details>
+  </section>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/core.js"></script>
+  <!-- Módulos de varredura: cada um chama SoSMap.registerModule(...) -->
+  <script src="js/modules/demo.js"></script>
+  <script src="../ambiental/ambiental.js"></script>
+  <script src="js/modules/ambiental.js"></script>
+  <script type="module" src="js/modules/enel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

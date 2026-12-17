@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste ENEL – SoSMap</title>
+<style>body{font:15px system-ui;margin:12px}button,select,input{font-size:15px;padding:6px}li{margin:8px 0}small{color:#666}</style></head>
+<body>
+<h3>Teste do módulo ENEL (sem mapa)</h3>
+<p><input type="file" id="f" accept=".kmz,.kml,.geojson,.json"> <span id="st"></span></p>
+<p>Lat <input id="lat" size="10" value="-3.7319"> Lon <input id="lon" size="10" value="-38.5267">
+<button id="gps">Usar GPS</button></p>
+<p>Raio <select id="r"><option>1</option><option selected>3</option><option>5</option></select> km
+<button id="go">Varrer</button></p>
+<ol id="out"></ol>
+<script type="module">
+import { createCircuitIndex, formatDistance } from './src/enel-circuits.js';
+const $ = (id) => document.getElementById(id);
+const enel = createCircuitIndex();
+$('f').onchange = async (e) => { $('st').textContent = 'carregando…';
+  try { const r = await enel.loadFile(e.target.files[0]); $('st').textContent = `${r.total} feições`; }
+  catch (err) { $('st').textContent = 'Erro: ' + err.message; } };
+$('gps').onclick = () => navigator.geolocation.getCurrentPosition(
+  (p) => { $('lat').value = p.coords.latitude.toFixed(6); $('lon').value = p.coords.longitude.toFixed(6); },
+  (e) => alert(e.message), { enableHighAccuracy: true });
+$('go').onclick = () => {
+  const r = enel.scan(+$('lat').value, +$('lon').value, +$('r').value);
+  $('out').innerHTML = r.items.map((i) => `<li><b>${i.name}</b> — ${formatDistance(i.distanceM, i.bearingDeg)}
+    <a href="https://www.google.com/maps/dir/?api=1&destination=${i.nearest.lat},${i.nearest.lon}">rota</a><br>
+    <small>${Object.entries(i.properties).filter(([k,v]) => v && !['description','source'].includes(k)).map(([k,v]) => k+': '+v).join(' · ')}</small></li>`).join('')
+    || '<li>Nada no raio.</li>';
+};
+</script></body></html>

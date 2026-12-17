@@ -1,0 +1,10 @@
+import {DOMParser} from '@xmldom/xmldom'; import fs from 'fs'; import assert from 'assert';
+import {loadKmlOrKmz} from '/mnt/project-files/sosmap/enel/src/kml-loader.js';
+import A from '/mnt/project-files/sosmap/ambiental/ambiental.js';
+const D='/mnt/project-files/sosmap/ambiental/exemplos/';
+const amb=A.create();
+for (const f of fs.readdirSync(D)) console.log(f, amb.loadGeoJSON(await loadKmlOrKmz(new Uint8Array(fs.readFileSync(D+f)),{DOMParser, source:f}), f));
+let r=amb.scan(-3.76,-38.49,5); console.log(r.resumo, r.porCategoria); assert(r.restrito);
+r=amb.scan(-3.7975,-38.5175,1); assert(!r.dentro.length);
+r=amb.scan(-3.69,-38.59,1); assert(r.dentro[0].categoria==='RL' && r.dentro[0].atributos.cod_imovel); console.log(r.resumo);
+console.log('GEOJSON OK');
