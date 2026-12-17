@@ -14,7 +14,7 @@
     if (modules.some((m) => m.id === mod.id)) throw new Error('Módulo duplicado: ' + mod.id);
     modules.push(Object.assign({ color: '#2563eb', enabled: true }, mod));
   };
-  SoSMap.getModules = () => modules.slice();
+  SoSMap.getModules = () => modules.slice().sort((a, b) => (a.order || 99) - (b.order || 99));
 
   // ---- Armazenamento das bases (arquivos KMZ/KML) no IndexedDB do aparelho ----
   // Os arquivos ficam salvos no celular, então o usuário só carrega uma vez.

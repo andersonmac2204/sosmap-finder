@@ -14,7 +14,10 @@
 <body>
   <header class="topbar">
     <div class="brand">SoSMap <span>Finder</span></div>
-    <div id="gps-status" class="gps-status" title="Status do GPS">GPS…</div>
+    <div class="top-actions">
+      <div id="gps-status" class="gps-status" title="Status do GPS">GPS…</div>
+      <button id="btn-bases" class="top-btn" aria-label="Bases de dados">☰</button>
+    </div>
   </header>
 
   <div id="map"></div>
@@ -22,7 +25,7 @@
   <button id="btn-locate" class="fab fab-locate" aria-label="Centralizar na minha posição">◎</button>
 
   <section id="panel" class="panel">
-    <div class="panel-handle" id="panel-handle" aria-label="Expandir resultados"></div>
+    <button class="panel-handle" id="panel-handle" aria-label="Expandir ou recolher resultados"></button>
 
     <div class="controls">
       <div class="radius" role="radiogroup" aria-label="Raio da varredura">
@@ -35,13 +38,15 @@
 
     <div id="point-info" class="point-info">Aguardando localização… (toque e segure no mapa para escolher um ponto)</div>
 
+    <div id="summary" class="summary" hidden></div>
+    <nav id="tabs" class="tabs" role="tablist" hidden></nav>
     <div id="results" class="results"></div>
-
-    <details class="bases">
-      <summary>Bases de dados</summary>
-      <div id="bases-list"></div>
-    </details>
   </section>
+
+  <dialog id="bases-dialog" class="sheet">
+    <div class="sheet-head"><b>Bases de dados</b><button class="sheet-close" aria-label="Fechar">✕</button></div>
+    <div id="bases-list"></div>
+  </dialog>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/geo.js"></script>

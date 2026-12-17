@@ -17,6 +17,8 @@ const IGNORAR = new Set(['name', 'Nome', 'Observação', 'Alimentador', 'Potênc
 SoSMap.registerModule({
   id: 'enel',
   name: 'Rede ENEL (alimentadores)',
+  shortName: 'Rede ENEL',
+  order: 1,
   color: '#e4007c',
   accepts: '.kmz,.kml,.geojson,.json',
 
@@ -58,9 +60,11 @@ SoSMap.registerModule({
         details,
       };
     });
-    const summary = items.length
-      ? `${items.length} alimentador(es) em ${radiusKm} km. Mais próximo: ${items[0].details.Alimentador || items[0].title} a ${items[0].subtitle}.`
-      : undefined;
-    return { items, summary };
+    const first = items[0];
+    const headline = first
+      ? { text: `${first.details.Alimentador || first.title} a ${first.subtitle}`, level: 'info', item: first }
+      : { text: `Nenhum alimentador em ${radiusKm} km.`, level: 'warning' };
+    const summary = items.length ? `${items.length} alimentador(es) em ${radiusKm} km, do mais próximo ao mais distante.` : undefined;
+    return { items, summary, headline };
   },
 });

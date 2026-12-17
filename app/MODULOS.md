@@ -10,6 +10,8 @@ incluído no `index.html` **antes** de `js/app.js`.
 SoSMap.registerModule({
   id: 'enel-rede',                 // obrigatório, único
   name: 'Rede ENEL (circuitos)',   // obrigatório, aparece na lista
+  shortName: 'Rede ENEL',          // opcional, nome curto da aba
+  order: 1,                        // opcional, ordem das abas/resumo
   color: '#e4007c',                // cor no mapa e na lista
   accepts: '.kmz,.kml',            // tipos aceitos no botão "Carregar" (se tiver loadFile)
 
@@ -26,7 +28,10 @@ SoSMap.registerModule({
   // obrigatório: a varredura
   async scan({ lat, lon, radiusKm, signal }) {
     return {
-      summary: 'Texto curto opcional no topo do grupo',
+      summary: 'Texto curto opcional no topo da aba',
+      // opcional: linha do RESUMO no topo do painel. level: 'danger' | 'warning' | 'ok' | 'info'.
+      // item: ScanItem que o toque no resumo mostra no mapa.
+      headline: { text: 'MGY01Y7 a 8 m a SE', level: 'info', item: items[0] },
       items: [ /* ScanItem[] */ ],
     };
   },

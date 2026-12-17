@@ -18,6 +18,8 @@
   SoSMap.registerModule({
     id: 'ambiental',
     name: 'Ambiental (APA, APP, Reserva Legal…)',
+    shortName: 'Ambiental',
+    order: 2,
     color: '#15803d',
     accepts: '.kmz,.kml,.geojson,.gz',
 
@@ -70,7 +72,14 @@
         const cont = Object.entries(r.porCategoria).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ');
         summary += ` No raio: ${cont}. Mostrando as ${LIMITE_NO_RAIO} mais próximas.`;
       }
-      return { items, summary };
+      // destaque: área mais grave que contém o ponto, ou a mais próxima
+      const grave = items.find((it) => it.level === 'danger') || items.find((it) => it.level === 'warning' && it.distanceKm === 0);
+      const mun = r.municipio ? r.municipio.nome + ': ' : '';
+      let headline;
+      if (grave) headline = { text: `${mun}DENTRO de ${grave.badge} – ${grave.title.replace(/^DENTRO: /, '')}`, level: grave.level, item: grave };
+      else if (items.length) headline = { text: `${mun}fora de áreas protegidas. Mais próxima: ${items[0].badge} a ${(items[0].distanceKm * 1000 < 1000 ? Math.round(items[0].distanceKm * 1000) + ' m' : items[0].distanceKm.toFixed(1).replace('.', ',') + ' km')}`, level: 'ok', item: items[0] };
+      else headline = { text: `${mun}nenhuma restrição em ${radiusKm} km.`, level: 'ok' };
+      return { items, summary, headline };
     },
   });
 })();
